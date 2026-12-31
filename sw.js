@@ -1,4 +1,4 @@
-const CACHE = 'cny-fin-v1';
+const CACHE = 'cny-fin-v2';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (e) => {
