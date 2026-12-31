@@ -1,7 +1,7 @@
 {
   "id": "/Budget-Tracker/",
-  "name": "CNY Finance Dashboard",
-  "short_name": "CNY Fin",
+  "name": "BUDGET",
+  "short_name": "BUDGET",
   "start_url": "/Budget-Tracker/index.html",
   "scope": "/Budget-Tracker/",
   "display": "standalone",
