@@ -1,0 +1,15 @@
+{
+  "name": "CNY Finance Dashboard",
+  "short_name": "CNY Fin",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f120f",
+  "theme_color": "#0f120f",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
