@@ -1,16 +1,17 @@
 {
+  "id": "/Budget-Tracker/",
   "name": "CNY Finance Dashboard",
   "short_name": "CNY Fin",
-  "start_url": "./index.html",
+  "start_url": "/Budget-Tracker/index.html",
+  "scope": "/Budget-Tracker/",
   "display": "standalone",
   "background_color": "#0f120f",
   "theme_color": "#0f120f",
   "icons": [
     {
-      "src": "./icon.png",
+      "src": "/Budget-Tracker/icon.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
     }
   ]
 }
