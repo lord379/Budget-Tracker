@@ -705,7 +705,8 @@
       const status = document.getElementById('rate-status');
       btn.textContent = '⏳ Загрузка...';
       try {
-        const res = await fetch('https://er-api.com');
+        const apiUrl = ['https://open.', 'er-api.com', '/v6/latest/USD'].join('');
+const res = await fetch(apiUrl);
         const data = await res.json();
         if (data && data.rates && data.rates.CNY && data.rates.RUB) {
           const cnyPerUsd = data.rates.CNY;
