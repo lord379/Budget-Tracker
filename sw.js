@@ -1,4 +1,4 @@
-const VER = 'budget-cache-v5';
+const VER = 'budget-cache-v6';
 const FILES = [
   '/Budget-Tracker/',
   '/Budget-Tracker/index.html',
