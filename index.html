@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="/Budget-Tracker/icon.png" />
   <link rel="apple-touch-icon" href="/Budget-Tracker/icon.png" />
   <link rel="manifest" href="/Budget-Tracker/manifest.json" />
-  <title>CNY Finance</title>
+  <title>BUDGET</title>
   <style>
     :root {
       --bg: #0f120f;
@@ -42,14 +42,16 @@
     .container {
       max-width: 480px;
       margin: 0 auto;
-      padding: 18px 16px;
+      padding: 16px;
     }
 
+    /* Header */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      gap: 8px;
     }
     .brand {
       font-weight: 800;
@@ -57,22 +59,59 @@
       letter-spacing: 0.5px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      cursor: pointer;
     }
-    .brand span {
+    .brand-title {
       color: var(--accent);
       text-shadow: 0 0 12px var(--accent-glow);
+    }
+    .brand::after {
+      content: "✎";
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.6;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
     .rate-pill {
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 6px 10px;
-      border-radius: 20px;
-      font-size: 12px;
+      padding: 6px 9px;
+      border-radius: 16px;
+      font-size: 11px;
       color: var(--muted);
+      white-space: nowrap;
     }
     .rate-pill b { color: var(--accent); font-weight: 600; }
 
+    .btn-save-top {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    .btn-save-top.dirty {
+      background: var(--accent);
+      color: #0f120f;
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+    .btn-save-top.saved {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Hero Balance */
     .hero-card {
       background: radial-gradient(circle at top right, rgba(163, 230, 53, 0.12), transparent 60%), var(--card);
       border: 1px solid var(--border);
@@ -113,10 +152,12 @@
       display: flex;
       justify-content: space-between;
       color: var(--muted);
+      gap: 10px;
     }
     .ded-row.total { color: var(--text); font-weight: 600; }
-    .ded-row .neg { color: var(--danger); }
+    .ded-row .neg { color: var(--danger); white-space: nowrap; }
 
+    /* Cards & Sections */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -148,40 +189,50 @@
       text-transform: none;
       letter-spacing: 0;
     }
-    .btn-mini:active { opacity: 0.7; }
 
-    .btn-add {
-      width: 100%;
+    .btn-add-row {
+      display: flex;
+      gap: 8px;
       margin-top: 12px;
+    }
+    .btn-add {
+      flex: 1;
       background: var(--card-elevated);
       border: 1px dashed var(--border);
       color: var(--accent);
-      padding: 10px;
+      padding: 10px 8px;
       border-radius: 12px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .btn-del {
+    .row-controls {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .btn-icon {
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 16px;
-      padding: 4px 6px;
+      font-size: 14px;
+      padding: 4px 5px;
       cursor: pointer;
-      opacity: 0.65;
+      opacity: 0.7;
     }
-    .btn-del:hover, .btn-del:active { color: var(--danger); opacity: 1; }
+    .btn-icon:active { color: var(--accent); opacity: 1; }
+    .btn-icon.del:active { color: var(--danger); }
 
+    /* Donut Chart */
     .donut-wrap {
       display: flex;
       align-items: center;
       gap: 18px;
     }
     .donut {
-      width: 118px;
-      height: 118px;
+      width: 116px;
+      height: 116px;
       border-radius: 50%;
       position: relative;
       flex-shrink: 0;
@@ -191,8 +242,8 @@
     }
     .donut::after {
       content: "";
-      width: 76px;
-      height: 76px;
+      width: 74px;
+      height: 74px;
       background: var(--card);
       border-radius: 50%;
       position: absolute;
@@ -226,6 +277,7 @@
     .leg-val { font-weight: 600; text-align: right; }
     .leg-pct { color: var(--muted); font-size: 11px; margin-left: 4px; }
 
+    /* Progress Bars */
     .goal-item { margin-bottom: 14px; }
     .goal-item:last-child { margin-bottom: 0; }
     .goal-head {
@@ -233,8 +285,9 @@
       justify-content: space-between;
       font-size: 13px;
       margin-bottom: 6px;
+      gap: 8px;
     }
-    .goal-head span:last-child { color: var(--accent); font-weight: 700; }
+    .goal-head span:last-child { color: var(--accent); font-weight: 700; white-space: nowrap; }
     .bar-bg {
       height: 10px;
       background: #0c0e0c;
@@ -257,42 +310,45 @@
       justify-content: space-between;
     }
 
+    /* Inputs & Rows */
     .input-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 10px 0;
       border-bottom: 1px solid var(--border);
-      gap: 8px;
+      gap: 6px;
     }
     .input-row:last-child { border-bottom: none; padding-bottom: 0; }
     .input-row:first-child { padding-top: 0; }
     .acc-info { flex: 1; min-width: 0; }
     .acc-name {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+      word-break: break-word;
     }
     .acc-name::after {
       content: "✎";
       font-size: 11px;
       color: var(--muted);
       opacity: 0.6;
+      flex-shrink: 0;
     }
     .acc-name.static { cursor: default; }
     .acc-name.static::after { display: none; }
-    .acc-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .acc-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .num-box {
       display: flex;
       align-items: center;
       background: #0e110e;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 6px 10px;
-      width: 112px;
+      padding: 6px 9px;
+      width: 104px;
       flex-shrink: 0;
     }
     .num-box:focus-within {
@@ -304,22 +360,23 @@
       background: transparent;
       border: none;
       color: var(--text);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
       text-align: right;
       outline: none;
     }
     .num-box span {
       color: var(--muted);
-      font-size: 13px;
-      margin-left: 5px;
+      font-size: 12.5px;
+      margin-left: 4px;
     }
 
+    /* Modals */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       backdrop-filter: blur(4px);
       z-index: 200;
       align-items: center;
@@ -334,6 +391,8 @@
       padding: 20px;
       width: 100%;
       max-width: 380px;
+      max-height: 88vh;
+      overflow-y: auto;
     }
     .modal h3 { margin: 0 0 14px; font-size: 16px; }
     .field { margin-bottom: 12px; }
@@ -365,6 +424,20 @@
     .btn-cancel { background: var(--card-elevated); color: var(--muted); }
     .btn-save { background: var(--accent); color: #0f120f; }
 
+    .pick-item {
+      background: #0e110e;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pick-item:active { border-color: var(--accent); }
+
+    /* Salary Tab */
     .salary-highlight {
       background: var(--accent-dim);
       border: 1px solid rgba(163, 230, 53, 0.3);
@@ -373,16 +446,18 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 12px;
+      margin-top: 14px;
     }
     .salary-highlight .lbl { font-size: 13px; color: var(--text); font-weight: 600; }
     .salary-highlight .val { font-size: 20px; font-weight: 800; color: var(--accent); text-align: right; }
     .salary-highlight .sub { font-size: 12px; color: var(--muted); text-align: right; }
 
+    /* Tabs */
     .tab-view { display: none; }
     .tab-view.active { display: block; animation: fadeIn 0.18s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
+    /* Bottom Nav */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -434,8 +509,11 @@
 <body>
   <div class="container">
     <div class="topbar">
-      <div class="brand">⚡ <span>CNY</span> FIN</div>
-      <div class="rate-pill" id="top-rates">1¥ = <b>12.19₽</b> · 1$ = <b>6.71¥</b></div>
+      <div class="brand" onclick="renameApp()">⚡ <span class="brand-title" id="app-title">BUDGET</span></div>
+      <div class="top-actions">
+        <div class="rate-pill" id="top-rates">1¥ = <b>12.19₽</b></div>
+        <button class="btn-save-top saved" id="btn-save-top" onclick="manualSave()">Сохранено ✓</button>
+      </div>
     </div>
 
     <!-- TAB 1: DASHBOARD -->
@@ -445,24 +523,7 @@
         <div class="hero-main" id="free-cny">20 190 ¥</div>
         <div class="hero-sub" id="free-rub">≈ 246 172 ₽</div>
 
-        <div class="deductions">
-          <div class="ded-row total">
-            <span>Всего средств на счетах</span>
-            <span id="total-all-cny">30 190 ¥</span>
-          </div>
-          <div class="ded-row">
-            <span>− Копилка МТИ (Альфа-Банк)</span>
-            <span class="neg" id="ded-mti">0 ¥</span>
-          </div>
-          <div class="ded-row">
-            <span>− Резервы на возврат</span>
-            <span class="neg" id="ded-feb">-8 000 ¥</span>
-          </div>
-          <div class="ded-row">
-            <span>− Заначка на визран (май)</span>
-            <span class="neg" id="ded-may">-2 000 ¥</span>
-          </div>
-        </div>
+        <div class="deductions" id="dash-deductions"></div>
       </div>
 
       <div class="card">
@@ -475,35 +536,13 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" id="dash-goals-card">
         <div class="card-title"><span>Прогресс накоплений</span></div>
-        <div class="goal-item">
-          <div class="goal-head">
-            <span>МТИ 2-й курс (<span id="lbl-mti-target">80 000</span> ₽)</span>
-            <span id="pct-mti">0%</span>
-          </div>
-          <div class="bar-bg"><div class="bar-fill" id="bar-mti" style="width: 0%"></div></div>
-          <div class="goal-sub">
-            <span id="sub-mti-left">Осталось: 80 000 ₽</span>
-            <span id="sub-mti-mo">По 10 000 ₽/мес</span>
-          </div>
-        </div>
-
-        <div class="goal-item">
-          <div class="goal-head">
-            <span>Резерв визрана (<span id="lbl-viz-target">2 000</span> ¥)</span>
-            <span id="pct-viz">100%</span>
-          </div>
-          <div class="bar-bg"><div class="bar-fill" id="bar-viz" style="width: 100%"></div></div>
-          <div class="goal-sub">
-            <span id="sub-viz-info">Срок: Май (3 мес)</span>
-            <span id="sub-viz-mo">667 ¥/мес</span>
-          </div>
-        </div>
+        <div id="dash-goals-list"></div>
       </div>
     </div>
 
-    <!-- TAB 2: WALLETS & GOALS -->
+    <!-- TAB 2: WALLETS & SAVINGS -->
     <div id="tab-wallets" class="tab-view">
       <div class="card">
         <div class="card-title">
@@ -524,32 +563,17 @@
       <div class="card">
         <div class="card-title"><span>Счета и карты</span><span id="wallets-sum-badge">30 190 ¥</span></div>
         <div id="accounts-list"></div>
-        <button class="btn-add" onclick="openAddModal('account')">+ Добавить счёт или карту</button>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>Цель МТИ и визран</span></div>
-        <div class="input-row">
-          <div class="acc-info">
-            <div class="acc-name static">Цель МТИ (до 1 сент.)</div>
-            <div class="acc-meta">Баланс копилки МТИ тянется сам</div>
-          </div>
-          <div class="num-box"><input type="number" data-key="mtiTargetRub" /><span>₽</span></div>
-        </div>
-        <div class="input-row">
-          <div class="acc-info"><div class="acc-name static">Месяцев до оплаты МТИ</div></div>
-          <div class="num-box"><input type="number" data-key="mtiMonths" /><span>мес</span></div>
-        </div>
-        <div class="input-row">
-          <div class="acc-info"><div class="acc-name static">Визран в Корею (май)</div></div>
-          <div class="num-box"><input type="number" data-key="mayVizran" /><span>¥</span></div>
+        <div class="btn-add-row">
+          <button class="btn-add" onclick="openAccountModal()">+ Добавить счёт или карту</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title"><span>Резервы на возврат</span><span id="reserves-sum-badge">8 000 ¥</span></div>
-        <div id="reserves-list"></div>
-        <button class="btn-add" onclick="openAddModal('reserve')">+ Добавить статью резерва</button>
+        <div class="card-title"><span>Накопления и цели</span><span id="savings-sum-badge">0 ¥</span></div>
+        <div id="savings-list"></div>
+        <div class="btn-add-row">
+          <button class="btn-add" onclick="openSavingModal()">+ Добавить цель накопления</button>
+        </div>
       </div>
 
       <button class="btn-reset" onclick="resetDefaults()">Сбросить к исходным цифрам</button>
@@ -558,32 +582,19 @@
     <!-- TAB 3: SALARY PLAN -->
     <div id="tab-salary" class="tab-view">
       <div class="card">
-        <div class="card-title"><span>Модель зарплаты в Китае</span><span>1 месяц</span></div>
+        <div class="card-title"><span>Ежемесячный доход</span></div>
         <div class="input-row">
-          <div class="acc-info"><div class="acc-name static">Ежемесячная зарплата</div></div>
+          <div class="acc-info"><div class="acc-name" onclick="renameIncome()">Зарплата / доход</div></div>
           <div class="num-box"><input type="number" data-key="salaryCny" /><span>¥</span></div>
         </div>
-        <div class="input-row">
-          <div class="acc-info"><div class="acc-name static">Аренда + КУ (Циндао)</div></div>
-          <div class="num-box"><input type="number" data-key="expRent" /><span>¥</span></div>
-        </div>
-        <div class="input-row">
-          <div class="acc-info"><div class="acc-name static">Еда, связь, метро, быт</div></div>
-          <div class="num-box"><input type="number" data-key="expLife" /><span>¥</span></div>
-        </div>
-        <div class="input-row">
-          <div class="acc-info">
-            <div class="acc-name static">Отложить на МТИ</div>
-            <div class="acc-meta" id="sal-mti-rub">8 575 ₽/мес</div>
-          </div>
-          <div style="font-weight:700; color:var(--mti)" id="sal-mti-cny">-703 ¥</div>
-        </div>
-        <div class="input-row">
-          <div class="acc-info">
-            <div class="acc-name static">Отложить на визран (1/3)</div>
-            <div class="acc-meta" id="sal-viz-rub">8 129 ₽/мес</div>
-          </div>
-          <div style="font-weight:700; color:var(--cny)" id="sal-viz-cny">-667 ¥</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Расходы и отчисления</span><span id="sal-exp-sum">0 ¥</span></div>
+        <div id="salary-items-list"></div>
+        <div class="btn-add-row">
+          <button class="btn-add" onclick="openSalCustomModal()">+ Свой расход</button>
+          <button class="btn-add" onclick="openSalPickModal()">+ Из накоплений</button>
         </div>
 
         <div class="salary-highlight">
@@ -599,44 +610,106 @@
     </div>
   </div>
 
-  <!-- MODAL FOR ADDING ITEMS -->
-  <div class="modal-backdrop" id="add-modal">
+  <!-- MODAL: ADD ACCOUNT -->
+  <div class="modal-backdrop" id="modal-account">
     <div class="modal">
-      <h3 id="modal-title">Новый счёт</h3>
+      <h3>Новый счёт или карта</h3>
       <div class="field">
         <label>Название</label>
-        <input type="text" id="m-name" placeholder="Например: Карта UnionPay" />
-      </div>
-      <div id="m-account-fields">
-        <div class="field">
-          <label>Валюта</label>
-          <select id="m-cur">
-            <option value="CNY">Юани (CNY ¥)</option>
-            <option value="RUB">Рубли (RUB ₽)</option>
-            <option value="USD">Доллары (USD $)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Корзина на графике</label>
-          <select id="m-bucket">
-            <option value="cny">Юани (синий)</option>
-            <option value="rub">Рубли свободные (фиолетовый)</option>
-            <option value="mti">Копилка МТИ (жёлтый)</option>
-            <option value="usd">Доллары (зелёный)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Комиссия за вывод, % (если есть)</label>
-          <input type="number" step="0.1" id="m-fee" value="0" />
-        </div>
+        <input type="text" id="acc-name" placeholder="Например: Карта UnionPay" />
       </div>
       <div class="field">
-        <label>Сумма</label>
-        <input type="number" id="m-val" placeholder="0" />
+        <label>Валюта</label>
+        <select id="acc-cur">
+          <option value="CNY">Юани (CNY ¥)</option>
+          <option value="RUB">Рубли (RUB ₽)</option>
+          <option value="USD">Доллары (USD $)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Корзина на графике</label>
+        <select id="acc-bucket">
+          <option value="cny">Юани (синий)</option>
+          <option value="rub">Рубли свободные (фиолетовый)</option>
+          <option value="mti">Копилка / Целевой (жёлтый)</option>
+          <option value="usd">Доллары (зелёный)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Комиссия за вывод, % (если есть)</label>
+        <input type="number" step="0.1" id="acc-fee" value="0" />
+      </div>
+      <div class="field">
+        <label>Текущий остаток</label>
+        <input type="number" id="acc-val" placeholder="0" />
       </div>
       <div class="modal-actions">
-        <button class="btn-cancel" onclick="closeModal()">Отмена</button>
-        <button class="btn-save" onclick="confirmAdd()">Добавить</button>
+        <button class="btn-cancel" onclick="closeModals()">Отмена</button>
+        <button class="btn-save" onclick="confirmAddAccount()">Добавить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD SAVING GOAL -->
+  <div class="modal-backdrop" id="modal-saving">
+    <div class="modal">
+      <h3>Новая цель накопления</h3>
+      <div class="field">
+        <label>Название цели</label>
+        <input type="text" id="sav-name" placeholder="Например: МТИ 2-й курс или Визран" />
+      </div>
+      <div class="field">
+        <label>Валюта цели</label>
+        <select id="sav-cur">
+          <option value="CNY">Юани (CNY ¥)</option>
+          <option value="RUB">Рубли (RUB ₽)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Сколько нужно всего (сумма цели)</label>
+        <input type="number" id="sav-target" placeholder="0" />
+      </div>
+      <div class="field">
+        <label>Срок в месяцах (для расчёта в Зарплате)</label>
+        <input type="number" id="sav-months" value="1" min="1" />
+      </div>
+      <div class="field">
+        <label>Привязать счёт-копилку (для прогресс-бара)</label>
+        <select id="sav-linked"></select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModals()">Отмена</button>
+        <button class="btn-save" onclick="confirmAddSaving()">Добавить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD CUSTOM SALARY EXPENSE -->
+  <div class="modal-backdrop" id="modal-sal-custom">
+    <div class="modal">
+      <h3>Новая статья расхода</h3>
+      <div class="field">
+        <label>Название</label>
+        <input type="text" id="sc-name" placeholder="Например: Спортзал или Подписки" />
+      </div>
+      <div class="field">
+        <label>Сумма в месяц (в юанях ¥)</label>
+        <input type="number" id="sc-val" placeholder="0" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModals()">Отмена</button>
+        <button class="btn-save" onclick="confirmAddSalCustom()">Добавить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PICK FROM SAVINGS FOR SALARY -->
+  <div class="modal-backdrop" id="modal-sal-pick">
+    <div class="modal">
+      <h3>Выбрать из накоплений</h3>
+      <div id="sal-pick-list"></div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModals()">Закрыть</button>
       </div>
     </div>
   </div>
@@ -659,6 +732,7 @@
 
   <script>
     const DEFAULT_STATE = {
+      appTitle: 'BUDGET',
       rateRubCny: 12.19,
       rateCnyUsd: 6.71,
       rateUpdated: '',
@@ -672,32 +746,74 @@
         { id: 'cashRub', name: 'Наличные рубли', cur: 'RUB', val: 0, fee: 0, bucket: 'rub' },
         { id: 'easystaff', name: 'EasyStaff (доллары)', cur: 'USD', val: 890, fee: 2.5, bucket: 'usd' }
       ],
-      reserves: [
-        { id: 'ticket', name: 'Обратный билет (фев.)', val: 0 },
-        { id: 'flat', name: 'Квартира + залог (фев.)', val: 4500 },
-        { id: 'phone', name: 'iPhone 15 Pro (фев.)', val: 3500 }
+      savings: [
+        { id: 'sav_mti', name: 'МТИ 2-й курс', cur: 'RUB', target: 80000, months: 8, linkedAccId: 'alfa' },
+        { id: 'sav_flat', name: 'Квартира + залог (фев.)', cur: 'CNY', target: 4500, months: 1, linkedAccId: '' },
+        { id: 'sav_phone', name: 'iPhone 15 Pro (фев.)', cur: 'CNY', target: 3500, months: 1, linkedAccId: '' },
+        { id: 'sav_viz', name: 'Визран в Корею (май)', cur: 'CNY', target: 2000, months: 3, linkedAccId: '' }
       ],
-      mtiTargetRub: 80000,
-      mtiMonths: 8,
-      mayVizran: 2000,
+      incomeLabel: 'Ежемесячная зарплата',
       salaryCny: 10000,
-      expRent: 1500,
-      expLife: 1800
+      salaryItems: [
+        { id: 'si_rent', type: 'custom', name: 'Аренда + КУ (Циндао)', valCny: 1500 },
+        { id: 'si_life', type: 'custom', name: 'Еда, связь, метро, быт', valCny: 1800 },
+        { id: 'si_mti', type: 'saving', savingId: 'sav_mti' },
+        { id: 'si_viz', type: 'saving', savingId: 'sav_viz' }
+      ]
     };
 
-    let saved = JSON.parse(localStorage.getItem('cny_fin_v2'));
-    let state = saved || JSON.parse(JSON.stringify(DEFAULT_STATE));
-    if (!state.reserves) state.reserves = JSON.parse(JSON.stringify(DEFAULT_STATE.reserves));
-
-    let modalMode = 'account';
+    let state = JSON.parse(localStorage.getItem('budget_app_v3')) || JSON.parse(JSON.stringify(DEFAULT_STATE));
     const fmt = (n) => Math.round(n).toLocaleString('ru-RU');
 
-    function toCny(acc) {
-      const clean = acc.val * (1 - (acc.fee || 0) / 100);
-      if (acc.cur === 'CNY') return clean;
-      if (acc.cur === 'RUB') return clean / state.rateRubCny;
-      if (acc.cur === 'USD') return clean * state.rateCnyUsd;
+    function markDirty() {
+      const btn = document.getElementById('btn-save-top');
+      btn.classList.remove('saved');
+      btn.classList.add('dirty');
+      btn.textContent = 'Сохранить';
+    }
+
+    function manualSave() {
+      localStorage.setItem('budget_app_v3', JSON.stringify(state));
+      const btn = document.getElementById('btn-save-top');
+      btn.classList.remove('dirty');
+      btn.classList.add('saved');
+      btn.textContent = 'Сохранено ✓';
+      renderAll();
+    }
+
+    function saveAuto() {
+      localStorage.setItem('budget_app_v3', JSON.stringify(state));
+      markDirty();
+      setTimeout(() => {
+        const btn = document.getElementById('btn-save-top');
+        if (btn.classList.contains('dirty')) manualSave();
+      }, 1200);
+      renderAll();
+    }
+
+    function toCnyAmount(val, cur, fee = 0) {
+      const clean = (val || 0) * (1 - (fee || 0) / 100);
+      if (cur === 'CNY') return clean;
+      if (cur === 'RUB') return clean / (state.rateRubCny || 1);
+      if (cur === 'USD') return clean * (state.rateCnyUsd || 1);
       return 0;
+    }
+
+    function renameApp() {
+      const next = prompt('Название приложения:', state.appTitle);
+      if (next && next.trim()) {
+        state.appTitle = next.trim();
+        document.title = state.appTitle;
+        saveAuto();
+      }
+    }
+
+    function renameIncome() {
+      const next = prompt('Название источника дохода:', state.incomeLabel);
+      if (next && next.trim()) {
+        state.incomeLabel = next.trim();
+        saveAuto();
+      }
     }
 
     async function fetchLiveRates(silent = false) {
@@ -706,7 +822,7 @@
       btn.textContent = '⏳ Загрузка...';
       try {
         const apiUrl = ['https://open.', 'er-api.com', '/v6/latest/USD'].join('');
-const res = await fetch(apiUrl);
+        const res = await fetch(apiUrl);
         const data = await res.json();
         if (data && data.rates && data.rates.CNY && data.rates.RUB) {
           const cnyPerUsd = data.rates.CNY;
@@ -716,7 +832,7 @@ const res = await fetch(apiUrl);
           const now = new Date();
           state.rateUpdated = `Обновлено: ${now.toLocaleDateString('ru-RU')} в ${now.toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'})}`;
           bindInputs();
-          saveAndRender();
+          saveAuto();
         }
       } catch (e) {
         if (!silent) status.textContent = 'Не удалось обновить (нет сети), оставлен текущий курс';
@@ -724,10 +840,20 @@ const res = await fetch(apiUrl);
       btn.textContent = '↻ Обновить';
     }
 
-    function renderWalletsList() {
+    /* ACCOUNTS */
+    function moveAccount(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= state.accounts.length) return;
+      const tmp = state.accounts[idx];
+      state.accounts[idx] = state.accounts[target];
+      state.accounts[target] = tmp;
+      saveAuto();
+    }
+
+    function renderAccounts() {
       const wrap = document.getElementById('accounts-list');
       wrap.innerHTML = state.accounts.map((acc, idx) => {
-        const cnyEq = toCny(acc);
+        const cnyEq = toCnyAmount(acc.val, acc.cur, acc.fee);
         const sym = acc.cur === 'CNY' ? '¥' : acc.cur === 'RUB' ? '₽' : '$';
         const sub = acc.cur === 'CNY'
           ? 'Основная валюта'
@@ -735,147 +861,335 @@ const res = await fetch(apiUrl);
         return `
           <div class="input-row">
             <div class="acc-info">
-              <div class="acc-name" onclick="renameItem('accounts', ${idx})">${acc.name}</div>
+              <div class="acc-name" onclick="renameArrItem('accounts', ${idx})">${acc.name}</div>
               <div class="acc-meta">${sub}</div>
             </div>
             <div class="num-box">
-              <input type="number" value="${acc.val || ''}" placeholder="0" onchange="updateListVal('accounts', ${idx}, this.value)" />
+              <input type="number" value="${acc.val || ''}" placeholder="0" oninput="markDirty()" onchange="updateAccVal(${idx}, this.value)" />
               <span>${sym}</span>
             </div>
-            <button class="btn-del" onclick="deleteItem('accounts', ${idx})" title="Удалить">✕</button>
+            <div class="row-controls">
+              <button class="btn-icon" onclick="moveAccount(${idx}, -1)" title="Вверх">↑</button>
+              <button class="btn-icon" onclick="moveAccount(${idx}, 1)" title="Вниз">↓</button>
+              <button class="btn-icon del" onclick="deleteArrItem('accounts', ${idx})" title="Удалить">✕</button>
+            </div>
           </div>
         `;
       }).join('');
     }
 
-    function renderReservesList() {
-      const wrap = document.getElementById('reserves-list');
-      wrap.innerHTML = state.reserves.map((res, idx) => `
-        <div class="input-row">
-          <div class="acc-info">
-            <div class="acc-name" onclick="renameItem('reserves', ${idx})">${res.name}</div>
-          </div>
-          <div class="num-box">
-            <input type="number" value="${res.val || ''}" placeholder="0" onchange="updateListVal('reserves', ${idx}, this.value)" />
-            <span>¥</span>
-          </div>
-          <button class="btn-del" onclick="deleteItem('reserves', ${idx})" title="Удалить">✕</button>
-        </div>
-      `).join('');
+    function updateAccVal(idx, val) {
+      state.accounts[idx].val = parseFloat(val) || 0;
+      saveAuto();
     }
 
-    function updateListVal(list, idx, val) {
-      state[list][idx].val = parseFloat(val) || 0;
-      saveAndRender();
+    /* SAVINGS */
+    function getSavingStats(sav) {
+      const targetCny = toCnyAmount(sav.target, sav.cur);
+      const linkedAcc = state.accounts.find(a => a.id === sav.linkedAccId);
+      let savedNative = 0;
+      let savedCny = 0;
+
+      if (linkedAcc) {
+        savedCny = toCnyAmount(linkedAcc.val, linkedAcc.cur, linkedAcc.fee);
+        savedNative = sav.cur === linkedAcc.cur
+          ? linkedAcc.val
+          : (sav.cur === 'RUB' ? savedCny * state.rateRubCny : savedCny);
+      }
+
+      const leftNative = Math.max(0, sav.target - savedNative);
+      const leftCny = Math.max(0, targetCny - savedCny);
+      const months = Math.max(1, sav.months || 1);
+      const perMoNative = leftNative / months;
+      const perMoCny = leftCny / months;
+      const pct = sav.target > 0 ? Math.min(100, Math.round((savedNative / sav.target) * 100)) : 100;
+
+      return { targetCny, linkedAcc, savedNative, savedCny, leftNative, leftCny, months, perMoNative, perMoCny, pct };
     }
 
-    function renameItem(list, idx) {
-      const curName = state[list][idx].name;
+    function renderSavings() {
+      const wrap = document.getElementById('savings-list');
+      wrap.innerHTML = state.savings.map((sav, idx) => {
+        const st = getSavingStats(sav);
+        const sym = sav.cur === 'CNY' ? '¥' : '₽';
+        const linkText = st.linkedAcc
+          ? `Копилка: ${st.linkedAcc.name} · ${st.months} мес`
+          : `Резерв · ${st.months} мес`;
+        return `
+          <div class="input-row">
+            <div class="acc-info">
+              <div class="acc-name" onclick="renameArrItem('savings', ${idx})">${sav.name}</div>
+              <div class="acc-meta">${linkText}</div>
+            </div>
+            <div class="num-box">
+              <input type="number" value="${sav.target || ''}" placeholder="0" oninput="markDirty()" onchange="updateSavTarget(${idx}, this.value)" />
+              <span>${sym}</span>
+            </div>
+            <div class="row-controls">
+              <button class="btn-icon del" onclick="deleteArrItem('savings', ${idx})" title="Удалить">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateSavTarget(idx, val) {
+      state.savings[idx].target = parseFloat(val) || 0;
+      saveAuto();
+    }
+
+    /* SALARY ITEMS */
+    function renderSalaryItems() {
+      const wrap = document.getElementById('salary-items-list');
+      let totalExpCny = 0;
+
+      wrap.innerHTML = state.salaryItems.map((item, idx) => {
+        if (item.type === 'custom') {
+          const val = item.valCny || 0;
+          totalExpCny += val;
+          return `
+            <div class="input-row">
+              <div class="acc-info">
+                <div class="acc-name" onclick="renameArrItem('salaryItems', ${idx})">${item.name}</div>
+              </div>
+              <div class="num-box">
+                <input type="number" value="${val || ''}" placeholder="0" oninput="markDirty()" onchange="updateSalCustomVal(${idx}, this.value)" />
+                <span>¥</span>
+              </div>
+              <button class="btn-icon del" onclick="deleteArrItem('salaryItems', ${idx})">✕</button>
+            </div>
+          `;
+        } else {
+          const sav = state.savings.find(s => s.id === item.savingId);
+          if (!sav) return '';
+          const st = getSavingStats(sav);
+          totalExpCny += st.perMoCny;
+          const sym = sav.cur === 'CNY' ? '¥' : '₽';
+          return `
+            <div class="input-row">
+              <div class="acc-info">
+                <div class="acc-name static">${sav.name}</div>
+                <div class="acc-meta">Из накоплений (${fmt(st.perMoNative)} ${sym}/мес · ${st.months} мес)</div>
+              </div>
+              <div style="font-weight:700; color:var(--mti); white-space:nowrap;">-${fmt(st.perMoCny)} ¥</div>
+              <button class="btn-icon del" onclick="deleteArrItem('salaryItems', ${idx})">✕</button>
+            </div>
+          `;
+        }
+      }).join('');
+
+      document.getElementById('sal-exp-sum').textContent = `-${fmt(totalExpCny)} ¥`;
+      const salFreeCny = (state.salaryCny || 0) - totalExpCny;
+      const salFreeRub = salFreeCny * state.rateRubCny;
+      document.getElementById('sal-free-cny').textContent = `${fmt(salFreeCny)} ¥`;
+      document.getElementById('sal-free-rub').textContent = `≈ ${fmt(salFreeRub)} ₽`;
+    }
+
+    function updateSalCustomVal(idx, val) {
+      state.salaryItems[idx].valCny = parseFloat(val) || 0;
+      saveAuto();
+    }
+
+    /* COMMON ARRAY ACTIONS */
+    function renameArrItem(key, idx) {
+      const curName = state[key][idx].name;
       const next = prompt('Новое название:', curName);
       if (next && next.trim()) {
-        state[list][idx].name = next.trim();
-        saveAndRender();
+        state[key][idx].name = next.trim();
+        saveAuto();
       }
     }
 
-    function deleteItem(list, idx) {
-      if (confirm(`Удалить «${state[list][idx].name}»?`)) {
-        state[list].splice(idx, 1);
-        saveAndRender();
+    function deleteArrItem(key, idx) {
+      const label = state[key][idx].name || 'элемент';
+      if (confirm(`Удалить «${label}»?`)) {
+        const removed = state[key].splice(idx, 1)[0];
+        if (key === 'savings' && removed) {
+          state.salaryItems = state.salaryItems.filter(si => si.savingId !== removed.id);
+        }
+        saveAuto();
       }
     }
 
-    function openAddModal(mode) {
-      modalMode = mode;
-      document.getElementById('modal-title').textContent = mode === 'account' ? 'Новый счёт или карта' : 'Новая статья резерва';
-      document.getElementById('m-account-fields').style.display = mode === 'account' ? 'block' : 'none';
-      document.getElementById('m-name').value = '';
-      document.getElementById('m-val').value = '';
-      document.getElementById('m-fee').value = '0';
-      document.getElementById('add-modal').classList.add('open');
+    /* MODALS */
+    function closeModals() {
+      document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
     }
 
-    function closeModal() {
-      document.getElementById('add-modal').classList.remove('open');
+    function openAccountModal() {
+      document.getElementById('acc-name').value = '';
+      document.getElementById('acc-val').value = '';
+      document.getElementById('acc-fee').value = '0';
+      document.getElementById('modal-account').classList.add('open');
     }
 
-    function confirmAdd() {
-      const name = document.getElementById('m-name').value.trim();
-      const val = parseFloat(document.getElementById('m-val').value) || 0;
-      if (!name) return alert('Введите название');
+    function confirmAddAccount() {
+      const name = document.getElementById('acc-name').value.trim();
+      if (!name) return alert('Введите название счёта');
+      state.accounts.push({
+        id: 'acc_' + Date.now(),
+        name,
+        cur: document.getElementById('acc-cur').value,
+        bucket: document.getElementById('acc-bucket').value,
+        fee: parseFloat(document.getElementById('acc-fee').value) || 0,
+        val: parseFloat(document.getElementById('acc-val').value) || 0
+      });
+      closeModals();
+      saveAuto();
+    }
 
-      if (modalMode === 'account') {
-        const cur = document.getElementById('m-cur').value;
-        const bucket = document.getElementById('m-bucket').value;
-        const fee = parseFloat(document.getElementById('m-fee').value) || 0;
-        state.accounts.push({ id: 'acc_' + Date.now(), name, cur, val, fee, bucket });
+    function openSavingModal() {
+      document.getElementById('sav-name').value = '';
+      document.getElementById('sav-target').value = '';
+      document.getElementById('sav-months').value = '1';
+      const sel = document.getElementById('sav-linked');
+      sel.innerHTML = `<option value="">Без привязки (вычесть сразу как резерв)</option>` +
+        state.accounts.map(a => `<option value="${a.id}">${a.name}</option>`).join('');
+      document.getElementById('modal-saving').classList.add('open');
+    }
+
+    function confirmAddSaving() {
+      const name = document.getElementById('sav-name').value.trim();
+      const target = parseFloat(document.getElementById('sav-target').value) || 0;
+      if (!name) return alert('Введите название цели');
+      state.savings.push({
+        id: 'sav_' + Date.now(),
+        name,
+        cur: document.getElementById('sav-cur').value,
+        target,
+        months: Math.max(1, parseInt(document.getElementById('sav-months').value) || 1),
+        linkedAccId: document.getElementById('sav-linked').value
+      });
+      closeModals();
+      saveAuto();
+    }
+
+    function openSalCustomModal() {
+      document.getElementById('sc-name').value = '';
+      document.getElementById('sc-val').value = '';
+      document.getElementById('modal-sal-custom').classList.add('open');
+    }
+
+    function confirmAddSalCustom() {
+      const name = document.getElementById('sc-name').value.trim();
+      const valCny = parseFloat(document.getElementById('sc-val').value) || 0;
+      if (!name) return alert('Введите название расхода');
+      state.salaryItems.push({ id: 'si_' + Date.now(), type: 'custom', name, valCny });
+      closeModals();
+      saveAuto();
+    }
+
+    function openSalPickModal() {
+      const list = document.getElementById('sal-pick-list');
+      if (!state.savings.length) {
+        list.innerHTML = '<div style="color:var(--muted); font-size:13px;">Сначала добавьте цели на вкладке «Кошельки».</div>';
       } else {
-        state.reserves.push({ id: 'res_' + Date.now(), name, val });
+        list.innerHTML = state.savings.map(s => {
+          const st = getSavingStats(s);
+          const sym = s.cur === 'CNY' ? '¥' : '₽';
+          return `
+            <div class="pick-item" onclick="pickSavingForSalary('${s.id}')">
+              <div>
+                <div style="font-weight:600; font-size:14px;">${s.name}</div>
+                <div style="font-size:11.5px; color:var(--muted);">Цель: ${fmt(s.target)} ${sym} · ${s.months} мес</div>
+              </div>
+              <div style="color:var(--accent); font-weight:700;">${fmt(st.perMoCny)} ¥/мес</div>
+            </div>
+          `;
+        }).join('');
       }
-      closeModal();
-      saveAndRender();
+      document.getElementById('modal-sal-pick').classList.add('open');
     }
 
+    function pickSavingForSalary(savingId) {
+      state.salaryItems.push({ id: 'si_' + Date.now(), type: 'saving', savingId });
+      closeModals();
+      saveAuto();
+    }
+
+    /* BINDINGS & MAIN RENDER */
     function bindInputs() {
       document.querySelectorAll('input[data-key]').forEach(inp => {
         const key = inp.dataset.key;
         inp.value = state[key];
+        inp.oninput = markDirty;
         inp.onchange = () => {
           state[key] = parseFloat(inp.value) || 0;
-          saveAndRender();
+          saveAuto();
         };
       });
     }
 
-    function saveAndRender() {
-      localStorage.setItem('cny_fin_v2', JSON.stringify(state));
-      renderAll();
-    }
-
     function resetDefaults() {
-      if (confirm('Вернуть все счета, резервы и цифры к исходным?')) {
+      if (confirm('Вернуть все счета, цели и цифры к исходным?')) {
         state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-        saveAndRender();
+        manualSave();
         bindInputs();
       }
     }
 
     function renderAll() {
+      document.getElementById('app-title').textContent = state.appTitle;
       document.getElementById('top-rates').innerHTML = `1¥ = <b>${state.rateRubCny}₽</b> · 1$ = <b>${state.rateCnyUsd}¥</b>`;
       if (state.rateUpdated) {
         document.getElementById('rate-status').textContent = state.rateUpdated;
       }
 
-      const buckets = { cny: 0, rub: 0, mti: 0, usd: 0 };
-      let mtiRubTotal = 0;
+      const incEl = document.querySelector('#tab-salary .acc-name');
+      if (incEl) incEl.textContent = state.incomeLabel;
 
+      const buckets = { cny: 0, rub: 0, mti: 0, usd: 0 };
       state.accounts.forEach(acc => {
-        buckets[acc.bucket] += toCny(acc);
-        if (acc.bucket === 'mti') {
-          mtiRubTotal += acc.cur === 'RUB' ? acc.val : toCny(acc) * state.rateRubCny;
-        }
+        buckets[acc.bucket] += toCnyAmount(acc.val, acc.cur, acc.fee);
       });
 
       const totalCny = buckets.cny + buckets.rub + buckets.mti + buckets.usd;
-      const febTotal = state.reserves.reduce((s, r) => s + (r.val || 0), 0);
-      const mayTotal = state.mayVizran;
-      const freeCny = totalCny - buckets.mti - febTotal - mayTotal;
+
+      // Deductions & Goals
+      let totalDeductCny = 0;
+      const dedRows = [`
+        <div class="ded-row total">
+          <span>Всего средств на счетах</span>
+          <span>${fmt(totalCny)} ¥</span>
+        </div>
+      `];
+
+      const linkedGoals = [];
+      let totalSavingsTargetCny = 0;
+
+      state.savings.forEach(sav => {
+        const st = getSavingStats(sav);
+        totalSavingsTargetCny += st.targetCny;
+        // Если привязан счёт — вычитаем баланс копилки; если не привязан — вычитаем всю цель как резерв
+        const deduct = st.linkedAcc ? st.savedCny : st.targetCny;
+        totalDeductCny += deduct;
+
+        dedRows.push(`
+          <div class="ded-row">
+            <span>− ${sav.name}</span>
+            <span class="neg">${deduct > 0 ? '-' + fmt(deduct) + ' ¥' : '0 ¥'}</span>
+          </div>
+        `);
+
+        if (st.linkedAcc) {
+          linkedGoals.push({ sav, st });
+        }
+      });
+
+      const freeCny = totalCny - totalDeductCny;
       const freeRub = freeCny * state.rateRubCny;
 
       document.getElementById('free-cny').textContent = `${fmt(freeCny)} ¥`;
       document.getElementById('free-rub').textContent = `≈ ${fmt(freeRub)} ₽`;
-      document.getElementById('total-all-cny').textContent = `${fmt(totalCny)} ¥`;
+      document.getElementById('dash-deductions').innerHTML = dedRows.join('');
       document.getElementById('wallets-sum-badge').textContent = `${fmt(totalCny)} ¥`;
-      document.getElementById('reserves-sum-badge').textContent = `${fmt(febTotal)} ¥`;
+      document.getElementById('savings-sum-badge').textContent = `${fmt(totalSavingsTargetCny)} ¥`;
 
-      document.getElementById('ded-mti').textContent = buckets.mti > 0 ? `-${fmt(buckets.mti)} ¥` : '0 ¥';
-      document.getElementById('ded-feb').textContent = `-${fmt(febTotal)} ¥`;
-      document.getElementById('ded-may').textContent = `-${fmt(mayTotal)} ¥`;
-
+      // Donut
       const items = [
         { label: 'Юани', val: buckets.cny, color: 'var(--cny)' },
         { label: 'Рубли свободные', val: buckets.rub, color: 'var(--rub)' },
-        { label: 'Копилка МТИ', val: buckets.mti, color: 'var(--mti)' },
+        { label: 'Копилки / Цели', val: buckets.mti, color: 'var(--mti)' },
         { label: 'Доллары', val: buckets.usd, color: 'var(--usd)' }
       ];
 
@@ -901,38 +1215,34 @@ const res = await fetch(apiUrl);
         `;
       }).join('');
 
-      const mtiPct = Math.min(100, Math.max(0, Math.round((mtiRubTotal / (state.mtiTargetRub || 1)) * 100)));
-      const mtiLeftRub = Math.max(0, state.mtiTargetRub - mtiRubTotal);
-      const mtiPerMoRub = state.mtiMonths > 0 ? mtiLeftRub / state.mtiMonths : mtiLeftRub;
+      // Progress bars on Dashboard
+      const goalsCard = document.getElementById('dash-goals-card');
+      const goalsList = document.getElementById('dash-goals-list');
+      if (!linkedGoals.length) {
+        goalsCard.style.display = 'none';
+      } else {
+        goalsCard.style.display = 'block';
+        goalsList.innerHTML = linkedGoals.map(({ sav, st }) => {
+          const sym = sav.cur === 'CNY' ? '¥' : '₽';
+          return `
+            <div class="goal-item">
+              <div class="goal-head">
+                <span>${sav.name} (${fmt(sav.target)} ${sym})</span>
+                <span>${st.pct}%</span>
+              </div>
+              <div class="bar-bg"><div class="bar-fill" style="width: ${st.pct}%"></div></div>
+              <div class="goal-sub">
+                <span>Осталось: ${fmt(st.leftNative)} ${sym}</span>
+                <span>По ${fmt(st.perMoNative)} ${sym}/мес</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
 
-      document.getElementById('lbl-mti-target').textContent = fmt(state.mtiTargetRub);
-      document.getElementById('pct-mti').textContent = `${mtiPct}%`;
-      document.getElementById('bar-mti').style.width = `${mtiPct}%`;
-      document.getElementById('sub-mti-left').textContent = `Осталось: ${fmt(mtiLeftRub)} ₽`;
-      document.getElementById('sub-mti-mo').textContent = `По ${fmt(mtiPerMoRub)} ₽/мес`;
-
-      const vizAvail = Math.max(0, totalCny - buckets.mti - febTotal);
-      const vizPct = mayTotal > 0 ? Math.min(100, Math.round((vizAvail / mayTotal) * 100)) : 100;
-      const vizPerMo = mayTotal / 3;
-
-      document.getElementById('lbl-viz-target').textContent = fmt(mayTotal);
-      document.getElementById('pct-viz').textContent = `${vizPct}%`;
-      document.getElementById('bar-viz').style.width = `${vizPct}%`;
-      document.getElementById('sub-viz-mo').textContent = `${fmt(vizPerMo)} ¥/мес`;
-
-      const mtiPerMoCny = mtiPerMoRub / state.rateRubCny;
-      const salFreeCny = state.salaryCny - state.expRent - state.expLife - mtiPerMoCny - vizPerMo;
-      const salFreeRub = salFreeCny * state.rateRubCny;
-
-      document.getElementById('sal-mti-rub').textContent = `${fmt(mtiPerMoRub)} ₽/мес`;
-      document.getElementById('sal-mti-cny').textContent = `-${fmt(mtiPerMoCny)} ¥`;
-      document.getElementById('sal-viz-rub').textContent = `${fmt(vizPerMo * state.rateRubCny)} ₽/мес`;
-      document.getElementById('sal-viz-cny').textContent = `-${fmt(vizPerMo)} ¥`;
-      document.getElementById('sal-free-cny').textContent = `${fmt(salFreeCny)} ¥`;
-      document.getElementById('sal-free-rub').textContent = `≈ ${fmt(salFreeRub)} ₽`;
-
-      renderWalletsList();
-      renderReservesList();
+      renderAccounts();
+      renderSavings();
+      renderSalaryItems();
     }
 
     function switchTab(name, btn) {
