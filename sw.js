@@ -1,25 +1,30 @@
-const CACHE = 'cny-fin-v3';
-const ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
+const VER = 'budget-cache-v4';
+const FILES = [
+  '/Budget-Tracker/',
+  '/Budget-Tracker/index.html',
+  '/Budget-Tracker/manifest.json',
+  '/Budget-Tracker/icon.png'
+];
 
-self.addEventListener('install', (e) => {
+self.addEventListener('install', (ev) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)));
+  ev.waitUntil(caches.open(VER).then((c) => c.addAll(FILES)));
 });
 
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+self.addEventListener('activate', (ev) => {
+  ev.waitUntil(
+    caches.keys().then((list) =>
+      Promise.all(list.filter((item) => item !== VER).map((item) => caches.delete(item)))
     )
   );
 });
 
-self.addEventListener('fetch', (e) => {
-  if (e.request.url.includes('er-api.com')) {
-    e.respondWith(fetch(e.request));
+self.addEventListener('fetch', (ev) => {
+  if (ev.request.url.includes('er-api.com')) {
+    ev.respondWith(fetch(ev.request));
     return;
   }
-  e.respondWith(
-    caches.match(e.request).then((res) => res || fetch(e.request))
+  ev.respondWith(
+    caches.match(ev.request).then((cached) => cached || fetch(ev.request))
   );
 });
