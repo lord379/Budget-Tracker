@@ -217,11 +217,10 @@
 </head>
 <body>
   <div class="container">
-    <div class="topbar">
-      <div class="brand">⚡ <span class="brand-title" id="app-title">BUDGET</span></div>
+        <div class="topbar">
+      <div class="brand" onclick="renameApp()">⚡ <span class="brand-title" id="app-title">BUDGET</span></div>
       <div class="top-actions">
         <div class="rate-pill" id="top-rates">1¥ = <b>12.19₽</b></div>
-        <button class="btn-save-top saved" id="btn-save-top" onclick="manualSave()">Сохранено ✓</button>
       </div>
     </div>
 
@@ -285,8 +284,15 @@
       </div>
 
       <div class="backup-row">
-        <button class="btn-reset" onclick="exportBackup()">↓ Скачать копию</button>
-        <button class="btn-reset" onclick="document.getElementById('import-file').click()">↑ Загрузить копию</button>
+           <button class="btn-save-top saved" id="btn-save-top" onclick="manualSave()" style="width:100%; padding:12px; font-size:14px; border-radius:14px; margin-top:4px;">Сохранено ✓</button>
+
+      <div class="backup-row">
+        <button class="btn-reset" onclick="copyForTable()">📋 Копировать для таблицы</button>
+        <button class="btn-reset" onclick="openTableImportModal()">📥 Вставить из таблицы</button>
+      </div>
+      <div class="backup-row">
+        <button class="btn-reset" onclick="exportBackup()">↓ Файл JSON</button>
+        <button class="btn-reset" onclick="document.getElementById('import-file').click()">↑ Из файла</button>
         <input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(event)" />
       </div>
       <button class="btn-reset" style="width:100%; margin-top:8px;" onclick="resetDefaults()">Сбросить к исходным цифрам</button>
@@ -499,6 +505,21 @@
       <h3>Выбрать из накоплений</h3>
       <div id="sal-pick-list"></div>
       <div class="modal-actions"><button class="btn-cancel" onclick="closeModals()">Закрыть</button></div>
+    </div>
+  </div>
+
+      <!-- MODAL: TABLE IMPORT -->
+  <div class="modal-backdrop" id="modal-table-import">
+    <div class="modal">
+      <h3>Вставить из таблицы</h3>
+      <div class="field">
+        <label>Выдели ячейки в Google Таблицах или Excel (вместе с шапкой или без) и вставь сюда:</label>
+        <textarea id="ti-text" rows="7" placeholder="Счёт	Alipay	15000	CNY	cny&#10;Цель	МТИ 2-й курс	80000	RUB	8" style="width:100%; background:#0e110e; border:1px solid var(--border); color:var(--text); padding:10px; border-radius:12px; font-size:12px; outline:none; resize:vertical;"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModals()">Отмена</button>
+        <button class="btn-save" onclick="confirmTableImport()">Загрузить</button>
+      </div>
     </div>
   </div>
 
@@ -1052,6 +1073,91 @@
         }
         saveAuto();
       }
+    }
+        function copyForTable() {
+      const rows = [
+        ['Тип', 'Название', 'Сумма', 'Валюта', 'Доп_инфо'],
+        ['Курс', 'RUB за 1 CNY', state.rateRubCny, 'RUB', ''],
+        ['Курс', 'CNY за 1 USD', state.rateCnyUsd, 'CNY', ''],
+        ...state.accounts.map(a => ['Счёт', a.name, a.val, a.cur, a.bucket]),
+        ...state.savings.map(s => ['Цель', s.name, s.target, s.cur, s.months + ' мес'])
+      ];
+      const tsv = rows.map(r => r.join('\t')).join('\n');
+      navigator.clipboard.writeText(tsv).then(() => {
+        alert('Скопировано! Открой Google Таблицы или Excel, нажми на любую пустую ячейку и выбери «Вставить» — всё разложится по столбцам.');
+      }).catch(() => {
+        prompt('Скопируй этот текст вручную (Ctrl+C):', tsv);
+      });
+    }
+
+    function openTableImportModal() {
+      document.getElementById('ti-text').value = '';
+      document.getElementById('modal-table-import').classList.add('open');
+    }
+
+    function confirmTableImport() {
+      const raw = document.getElementById('ti-text').value.trim();
+      if (!raw) return alert('Вставь скопированные строки из таблицы');
+      const lines = raw.split(/\r?\n/).map(l => l.split('\t'));
+      let updated = 0;
+
+      lines.forEach(cols => {
+        if (cols.length < 3) return;
+        const type = cols[0].trim().toLowerCase();
+        const name = cols[1].trim();
+        const num = parseFloat(cols[2].replace(/\s+/g, '').replace(',', '.'));
+        const cur = (cols[3] || '').trim().toUpperCase();
+        const extra = (cols[4] || '').trim();
+
+        if (isNaN(num)) return;
+
+        if (type.includes('курс')) {
+          if (name.includes('RUB')) state.rateRubCny = num;
+          if (name.includes('USD')) state.rateCnyUsd = num;
+          updated++;
+        } else if (type.includes('сч')) {
+          const existing = state.accounts.find(a => a.name.toLowerCase() === name.toLowerCase());
+          if (existing) {
+            existing.val = num;
+            if (['CNY', 'RUB', 'USD'].includes(cur)) existing.cur = cur;
+          } else {
+            state.accounts.push({
+              id: 'acc_' + Date.now() + Math.random(),
+              name,
+              val: num,
+              cur: ['CNY', 'RUB', 'USD'].includes(cur) ? cur : 'CNY',
+              bucket: ['cny', 'rub', 'mti', 'usd'].includes(extra) ? extra : 'cny',
+              fee: 0,
+              theme: 'cash',
+              plans: []
+            });
+          }
+          updated++;
+        } else if (type.includes('цел')) {
+          const months = parseInt(extra) || 1;
+          const existing = state.savings.find(s => s.name.toLowerCase() === name.toLowerCase());
+          if (existing) {
+            existing.target = num;
+            if (['CNY', 'RUB'].includes(cur)) existing.cur = cur;
+            if (extra) existing.months = months;
+          } else {
+            state.savings.push({
+              id: 'sav_' + Date.now() + Math.random(),
+              name,
+              target: num,
+              cur: ['CNY', 'RUB'].includes(cur) ? cur : 'CNY',
+              months,
+              linkedAccId: ''
+            });
+          }
+          updated++;
+        }
+      });
+
+      closeModals();
+      manualSave();
+      bindInputs();
+      alert(`Готово! Обновлено или добавлено строк: ${updated}`);
     }
 
     function exportBackup() {
