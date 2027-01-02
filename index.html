@@ -46,12 +46,66 @@
     .brand { font-weight: 800; font-size: 18px; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; }
     .brand-title { color: var(--accent); text-shadow: 0 0 12px var(--accent-glow); }
     .top-actions { display: flex; align-items: center; gap: 6px; }
-    .rate-pill { background: var(--card); border: 1px solid var(--border); padding: 6px 9px; border-radius: 16px; font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .rate-pill { background: var(--card); border: 1px solid var(--border); padding: 6px 10px; border-radius: 16px; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
     .rate-pill b { color: var(--accent); font-weight: 600; }
 
-    .btn-save-top { background: var(--card-elevated); border: 1px solid var(--border); color: var(--muted); padding: 6px 11px; border-radius: 16px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; white-space: nowrap; }
-    .btn-save-top.dirty { background: var(--accent); color: #0f120f; border-color: var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
-    .btn-save-top.saved { border-color: var(--accent); color: var(--accent); }
+    /* Save & Action Buttons */
+    .btn-save-main {
+      width: 100%;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 13px;
+      border-radius: 15px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .btn-save-main.dirty {
+      background: var(--accent);
+      color: #0f120f;
+      border-color: var(--accent);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+    .btn-save-main.saved {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .btn-sub {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 8px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-sub:active { border-color: var(--accent); color: var(--accent); }
+
+    .btn-wipe {
+      width: 100%;
+      background: transparent;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: var(--danger);
+      padding: 11px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 2px;
+    }
 
     /* Hero Balance */
     .hero-card { background: radial-gradient(circle at top right, rgba(163, 230, 53, 0.12), transparent 60%), var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 20px; margin-bottom: 14px; }
@@ -71,10 +125,28 @@
     .btn-add-row { display: flex; gap: 8px; margin-top: 12px; }
     .btn-add { flex: 1; background: var(--card-elevated); border: 1px dashed var(--border); color: var(--accent); padding: 10px 8px; border-radius: 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
 
-    .row-controls { display: flex; align-items: center; gap: 2px; }
-    .btn-icon { background: none; border: none; color: var(--muted); font-size: 14px; padding: 4px 5px; cursor: pointer; opacity: 0.7; }
-    .btn-icon:active { color: var(--accent); opacity: 1; }
-    .btn-icon.del:active { color: var(--danger); }
+    /* Separated Sort & Delete Controls */
+    .sort-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-right: 4px;
+      flex-shrink: 0;
+    }
+    .btn-sort {
+      background: #0e110e;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1;
+      padding: 4px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-sort:active { color: var(--accent); border-color: var(--accent); }
+
+    .btn-icon { background: none; border: none; color: var(--muted); font-size: 15px; padding: 4px 6px; cursor: pointer; opacity: 0.65; }
+    .btn-icon.del:active { color: var(--danger); opacity: 1; }
 
     /* Donut Chart */
     .donut-wrap { display: flex; align-items: center; gap: 18px; }
@@ -99,19 +171,19 @@
     .goal-sub { font-size: 11.5px; color: var(--muted); margin-top: 5px; display: flex; justify-content: space-between; }
 
     /* Inputs & Rows */
-    .input-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 6px; }
+    .input-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 8px; }
     .input-row:last-child { border-bottom: none; padding-bottom: 0; }
     .input-row:first-child { padding-top: 0; }
     .acc-info { flex: 1; min-width: 0; }
     .acc-name { font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; word-break: break-word; }
     .acc-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .acc-name.edit::after { content: "✎"; font-size: 11px; color: var(--muted); opacity: 0.6; flex-shrink: 0; }
-    .acc-name.card-link::after { content: "›"; font-size: 15px; color: var(--accent); opacity: 0.9; font-weight: 700; }
+    .acc-name.card-link::after { content: "›"; font-size: 16px; color: var(--accent); opacity: 0.9; font-weight: 700; }
     .acc-name.static { cursor: default; font-weight: 500; }
     .acc-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .plan-tag { color: var(--accent); font-weight: 600; }
 
-    .num-box { display: flex; align-items: center; background: #0e110e; border: 1px solid var(--border); border-radius: 12px; padding: 6px 9px; width: 104px; flex-shrink: 0; }
+    .num-box { display: flex; align-items: center; background: #0e110e; border: 1px solid var(--border); border-radius: 12px; padding: 7px 10px; width: 112px; flex-shrink: 0; }
     .num-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-dim); }
     .num-box input { width: 100%; background: transparent; border: none; color: var(--text); font-size: 14.5px; font-weight: 600; text-align: right; outline: none; }
     .num-box span { color: var(--muted); font-size: 12.5px; margin-left: 4px; }
@@ -157,6 +229,7 @@
     .theme-gold { background: linear-gradient(135deg, #d97706 0%, #92400e 55%, #451a03 100%); }
 
     .btn-spend { background: var(--accent-dim); border: 1px solid rgba(163, 230, 53, 0.35); color: var(--accent); font-size: 11px; font-weight: 700; padding: 5px 8px; border-radius: 9px; cursor: pointer; white-space: nowrap; }
+    .btn-del-card { width: 100%; background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.3); color: var(--danger); padding: 10px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 10px; }
 
     /* Date Tracker Tab */
     .date-result-box {
@@ -184,7 +257,7 @@
     .modal h3 { margin: 0 0 14px; font-size: 16px; }
     .field { margin-bottom: 11px; }
     .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-    .field input, .field select { width: 100%; background: #0e110e; border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 12px; font-size: 14px; outline: none; color-scheme: dark; }
+    .field input, .field select, .field textarea { width: 100%; background: #0e110e; border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 12px; font-size: 14px; outline: none; color-scheme: dark; }
     .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
     .modal-actions button { flex: 1; padding: 11px; border-radius: 12px; font-weight: 600; font-size: 14px; cursor: pointer; border: none; }
     .btn-cancel { background: var(--card-elevated); color: var(--muted); }
@@ -209,15 +282,13 @@
     .nav-btn.active { color: var(--accent); background: var(--accent-dim); }
     .nav-btn svg { width: 20px; height: 20px; stroke-width: 2; }
 
-    .backup-row { display: flex; gap: 8px; margin-top: 8px; }
-    .btn-reset { flex: 1; background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 10px 8px; border-radius: 14px; font-size: 12px; cursor: pointer; }
     .rate-status { font-size: 11px; color: var(--muted); margin-top: 8px; text-align: right; }
   </style>
 </head>
 <body>
   <div class="container">
-        <div class="topbar">
-      <div class="brand" onclick="renameApp()">⚡ <span class="brand-title" id="app-title">BUDGET</span></div>
+    <div class="topbar">
+      <div class="brand">⚡ <span class="brand-title">BUDGET</span></div>
       <div class="top-actions">
         <div class="rate-pill" id="top-rates">1¥ = <b>12.19₽</b></div>
       </div>
@@ -267,7 +338,7 @@
       </div>
 
       <div class="card">
-        <div class="card-title"><span>Счета и карты (нажми на название)</span><span id="wallets-sum-badge">30 190 ¥</span></div>
+        <div class="card-title"><span>Счета и карты</span><span id="wallets-sum-badge">30 190 ¥</span></div>
         <div id="accounts-list"></div>
         <div class="btn-add-row">
           <button class="btn-add" onclick="openAccountModal()">+ Добавить счёт или карту</button>
@@ -282,19 +353,20 @@
         </div>
       </div>
 
-      <div class="backup-row">
-           <button class="btn-save-top saved" id="btn-save-top" onclick="manualSave()" style="width:100%; padding:12px; font-size:14px; border-radius:14px; margin-top:4px;">Сохранено ✓</button>
+      <button class="btn-save-main saved" id="btn-save-main" onclick="manualSave()">Сохранено ✓</button>
 
-      <div class="backup-row">
-        <button class="btn-reset" onclick="copyForTable()">📋 Копировать для таблицы</button>
-        <button class="btn-reset" onclick="openTableImportModal()">📥 Вставить из таблицы</button>
+      <div class="action-grid">
+        <button class="btn-sub" onclick="copyForTable()">📋 Копировать для таблицы</button>
+        <button class="btn-sub" onclick="openTableImportModal()">📥 Вставить из таблицы</button>
       </div>
-      <div class="backup-row">
-        <button class="btn-reset" onclick="exportBackup()">↓ Файл JSON</button>
-        <button class="btn-reset" onclick="document.getElementById('import-file').click()">↑ Из файла</button>
+
+      <div class="action-grid">
+        <button class="btn-sub" onclick="exportBackup()">↓ Файл JSON</button>
+        <button class="btn-sub" onclick="document.getElementById('import-file').click()">↑ Из файла</button>
         <input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(event)" />
       </div>
-      <button class="btn-reset" style="width:100%; margin-top:8px;" onclick="resetDefaults()">Сбросить к исходным цифрам</button>
+
+      <button class="btn-wipe" onclick="wipeAllData()">Сбросить всё (очистить списки)</button>
     </div>
 
     <!-- TAB 3: SALARY PLAN -->
@@ -410,13 +482,15 @@
       </div>
       <div id="cd-plans-list" style="margin-bottom:10px;"></div>
 
-      <div style="display:flex; gap:6px; margin-bottom:12px;">
+      <div style="display:flex; gap:6px; margin-bottom:14px;">
         <input type="text" id="cd-new-plan-name" placeholder="На что потратить..." style="flex:1; background:#0e110e; border:1px solid var(--border); color:var(--text); padding:9px 10px; border-radius:11px; font-size:13px; outline:none;" />
         <input type="number" id="cd-new-plan-val" placeholder="Сумма" style="width:88px; background:#0e110e; border:1px solid var(--border); color:var(--text); padding:9px 10px; border-radius:11px; font-size:13px; outline:none; text-align:right;" />
         <button class="btn-save" style="padding:0 14px; border-radius:11px; border:none; font-weight:800; cursor:pointer;" onclick="addCardPlan()">+</button>
       </div>
 
-      <div class="modal-actions">
+      <button class="btn-del-card" onclick="deleteCurrentCard()">Удалить этот счёт</button>
+
+      <div class="modal-actions" style="margin-top:0;">
         <button class="btn-cancel" onclick="closeModals()">Закрыть</button>
       </div>
     </div>
@@ -507,13 +581,13 @@
     </div>
   </div>
 
-      <!-- MODAL: TABLE IMPORT -->
+  <!-- MODAL: TABLE IMPORT -->
   <div class="modal-backdrop" id="modal-table-import">
     <div class="modal">
       <h3>Вставить из таблицы</h3>
       <div class="field">
-        <label>Выдели ячейки в Google Таблицах или Excel (вместе с шапкой или без) и вставь сюда:</label>
-        <textarea id="ti-text" rows="7" placeholder="Счёт	Alipay	15000	CNY	cny&#10;Цель	МТИ 2-й курс	80000	RUB	8" style="width:100%; background:#0e110e; border:1px solid var(--border); color:var(--text); padding:10px; border-radius:12px; font-size:12px; outline:none; resize:vertical;"></textarea>
+        <label>Выдели ячейки в Google Таблицах или Excel (с шапкой или без) и вставь сюда:</label>
+        <textarea id="ti-text" rows="7" placeholder="Счёт	Alipay	15000	CNY	cny&#10;Цель	МТИ 2-й курс	80000	RUB	8" style="font-size:12px; resize:vertical;"></textarea>
       </div>
       <div class="modal-actions">
         <button class="btn-cancel" onclick="closeModals()">Отмена</button>
@@ -540,7 +614,8 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       Даты
     </button>
-  </nav>  <script>
+  </nav>
+  <script>
     const THEME_COLORS = {
       alipay: '#0077ff',
       wechat: '#07c160',
@@ -553,7 +628,6 @@
     };
 
     const DEFAULT_STATE = {
-      appTitle: 'BUDGET',
       rateRubCny: 12.19,
       rateCnyUsd: 6.71,
       rateUpdated: '',
@@ -584,7 +658,21 @@
       savedDates: []
     };
 
-    let state = JSON.parse(localStorage.getItem('budget_app_v4')) || JSON.parse(JSON.stringify(DEFAULT_STATE));
+    const EMPTY_STATE = {
+      rateRubCny: 12.19,
+      rateCnyUsd: 6.71,
+      rateUpdated: '',
+      accounts: [],
+      savings: [],
+      incomeLabel: 'Ежемесячный доход',
+      salaryCny: 0,
+      salaryItems: [],
+      savedDates: []
+    };
+
+    let state = JSON.parse(localStorage.getItem('budget_app_v5')) ||
+                JSON.parse(localStorage.getItem('budget_app_v4')) ||
+                JSON.parse(JSON.stringify(DEFAULT_STATE));
     if (!state.savedDates) state.savedDates = [];
     state.accounts.forEach(a => {
       if (!a.plans) a.plans = [];
@@ -597,28 +685,31 @@
     const curSym = (c) => c === 'CNY' ? '¥' : c === 'RUB' ? '₽' : '$';
 
     function markDirty() {
-      const btn = document.getElementById('btn-save-top');
+      const btn = document.getElementById('btn-save-main');
+      if (!btn) return;
       btn.classList.remove('saved');
       btn.classList.add('dirty');
-      btn.textContent = 'Сохранить';
+      btn.textContent = 'Сохранить изменения';
     }
 
     function manualSave() {
-      localStorage.setItem('budget_app_v4', JSON.stringify(state));
-      const btn = document.getElementById('btn-save-top');
-      btn.classList.remove('dirty');
-      btn.classList.add('saved');
-      btn.textContent = 'Сохранено ✓';
+      localStorage.setItem('budget_app_v5', JSON.stringify(state));
+      const btn = document.getElementById('btn-save-main');
+      if (btn) {
+        btn.classList.remove('dirty');
+        btn.classList.add('saved');
+        btn.textContent = 'Сохранено ✓';
+      }
       renderAll();
     }
 
     function saveAuto() {
-      localStorage.setItem('budget_app_v4', JSON.stringify(state));
+      localStorage.setItem('budget_app_v5', JSON.stringify(state));
       markDirty();
       setTimeout(() => {
-        const btn = document.getElementById('btn-save-top');
-        if (btn.classList.contains('dirty')) manualSave();
-      }, 1000);
+        const btn = document.getElementById('btn-save-main');
+        if (btn && btn.classList.contains('dirty')) manualSave();
+      }, 900);
       renderAll();
     }
 
@@ -628,15 +719,6 @@
       if (cur === 'RUB') return clean / (state.rateRubCny || 1);
       if (cur === 'USD') return clean * (state.rateCnyUsd || 1);
       return 0;
-    }
-
-    function renameApp() {
-      const next = prompt('Название приложения:', state.appTitle);
-      if (next && next.trim()) {
-        state.appTitle = next.trim();
-        document.title = state.appTitle;
-        saveAuto();
-      }
     }
 
     function renameIncome() {
@@ -683,33 +765,39 @@
 
     function renderAccounts() {
       const wrap = document.getElementById('accounts-list');
+      if (!state.accounts.length) {
+        wrap.innerHTML = '<div style="font-size:12.5px; color:var(--muted);">Список счетов пуст. Нажми кнопку ниже, чтобы добавить первый.</div>';
+        return;
+      }
       wrap.innerHTML = state.accounts.map((acc, idx) => {
         const cnyEq = toCnyAmount(acc.val, acc.cur, acc.fee);
         const sym = curSym(acc.cur);
         const dotColor = THEME_COLORS[acc.theme] || '#a3e635';
         const plansSum = (acc.plans || []).reduce((s, p) => s + (p.val || 0), 0);
-        const sub = acc.cur === 'CNY'
-          ? 'Основная валюта'
-          : `≈ ${fmt(cnyEq)} ¥${acc.fee ? ` (после ком. ${acc.fee}%)` : ''}`;
-        const planHint = plansSum > 0
-          ? ` · <span class="plan-tag">План: -${fmt(plansSum)}${sym} (ост. ${fmt(acc.val - plansSum)}${sym})</span>`
+
+        const convPart = acc.cur !== 'CNY'
+          ? `≈ ${fmt(cnyEq)} ¥${acc.fee ? ` (ком. ${acc.fee}%)` : ''}`
           : '';
+        const planPart = plansSum > 0
+          ? `<span class="plan-tag">План: -${fmt(plansSum)}${sym} (ост. ${fmt(acc.val - plansSum)}${sym})</span>`
+          : '';
+        const metaLine = [convPart, planPart].filter(Boolean).join(' · ');
+
         return `
           <div class="input-row">
+            <div class="sort-col">
+              <button class="btn-sort" onclick="moveAccount(${idx}, -1)" title="Вверх">▲</button>
+              <button class="btn-sort" onclick="moveAccount(${idx}, 1)" title="Вниз">▼</button>
+            </div>
             <div class="acc-info">
               <div class="acc-name card-link" onclick="openCardDetail(${idx})">
                 <span class="acc-dot" style="background:${dotColor}"></span>${acc.name}
               </div>
-              <div class="acc-meta">${sub}${planHint}</div>
+              ${metaLine ? `<div class="acc-meta">${metaLine}</div>` : ''}
             </div>
             <div class="num-box">
               <input type="number" value="${acc.val || ''}" placeholder="0" oninput="markDirty()" onchange="updateAccVal(${idx}, this.value)" />
               <span>${sym}</span>
-            </div>
-            <div class="row-controls">
-              <button class="btn-icon" onclick="moveAccount(${idx}, -1)" title="Вверх">↑</button>
-              <button class="btn-icon" onclick="moveAccount(${idx}, 1)" title="Вниз">↓</button>
-              <button class="btn-icon del" onclick="deleteArrItem('accounts', ${idx})" title="Удалить">✕</button>
             </div>
           </div>
         `;
@@ -789,6 +877,16 @@
       saveAuto();
     }
 
+    function deleteCurrentCard() {
+      if (activeCardIdx === null) return;
+      const acc = state.accounts[activeCardIdx];
+      if (confirm(`Удалить счёт «${acc.name}»?`)) {
+        state.accounts.splice(activeCardIdx, 1);
+        closeModals();
+        saveAuto();
+      }
+    }
+
     function addCardPlan() {
       if (activeCardIdx === null) return;
       const nameInp = document.getElementById('cd-new-plan-name');
@@ -858,6 +956,10 @@
 
     function renderSavings() {
       const wrap = document.getElementById('savings-list');
+      if (!state.savings.length) {
+        wrap.innerHTML = '<div style="font-size:12.5px; color:var(--muted);">Целей пока нет. Нажми кнопку ниже, чтобы добавить.</div>';
+        return;
+      }
       wrap.innerHTML = state.savings.map((sav, idx) => {
         const st = getSavingStats(sav);
         const sym = curSym(sav.cur);
@@ -874,9 +976,7 @@
               <input type="number" value="${sav.target || ''}" placeholder="0" oninput="markDirty()" onchange="updateSavTarget(${idx}, this.value)" />
               <span>${sym}</span>
             </div>
-            <div class="row-controls">
-              <button class="btn-icon del" onclick="deleteArrItem('savings', ${idx})" title="Удалить">✕</button>
-            </div>
+            <button class="btn-icon del" onclick="deleteArrItem('savings', ${idx})" title="Удалить">✕</button>
           </div>
         `;
       }).join('');
@@ -892,40 +992,44 @@
       const wrap = document.getElementById('salary-items-list');
       let totalExpCny = 0;
 
-      wrap.innerHTML = state.salaryItems.map((item, idx) => {
-        if (item.type === 'custom') {
-          const val = item.valCny || 0;
-          totalExpCny += val;
-          return `
-            <div class="input-row">
-              <div class="acc-info">
-                <div class="acc-name edit" onclick="renameArrItem('salaryItems', ${idx})">${item.name}</div>
+      if (!state.salaryItems.length) {
+        wrap.innerHTML = '<div style="font-size:12.5px; color:var(--muted);">Расходов пока нет. Добавь свой расход или подтяни цель из накоплений.</div>';
+      } else {
+        wrap.innerHTML = state.salaryItems.map((item, idx) => {
+          if (item.type === 'custom') {
+            const val = item.valCny || 0;
+            totalExpCny += val;
+            return `
+              <div class="input-row">
+                <div class="acc-info">
+                  <div class="acc-name edit" onclick="renameArrItem('salaryItems', ${idx})">${item.name}</div>
+                </div>
+                <div class="num-box">
+                  <input type="number" value="${val || ''}" placeholder="0" oninput="markDirty()" onchange="updateSalCustomVal(${idx}, this.value)" />
+                  <span>¥</span>
+                </div>
+                <button class="btn-icon del" onclick="deleteArrItem('salaryItems', ${idx})">✕</button>
               </div>
-              <div class="num-box">
-                <input type="number" value="${val || ''}" placeholder="0" oninput="markDirty()" onchange="updateSalCustomVal(${idx}, this.value)" />
-                <span>¥</span>
+            `;
+          } else {
+            const sav = state.savings.find(s => s.id === item.savingId);
+            if (!sav) return '';
+            const st = getSavingStats(sav);
+            totalExpCny += st.perMoCny;
+            const sym = curSym(sav.cur);
+            return `
+              <div class="input-row">
+                <div class="acc-info">
+                  <div class="acc-name static">${sav.name}</div>
+                  <div class="acc-meta">Из накоплений (${fmt(st.perMoNative)} ${sym}/мес · ${st.months} мес)</div>
+                </div>
+                <div style="font-weight:700; color:var(--mti); white-space:nowrap;">-${fmt(st.perMoCny)} ¥</div>
+                <button class="btn-icon del" onclick="deleteArrItem('salaryItems', ${idx})">✕</button>
               </div>
-              <button class="btn-icon del" onclick="deleteArrItem('salaryItems', ${idx})">✕</button>
-            </div>
-          `;
-        } else {
-          const sav = state.savings.find(s => s.id === item.savingId);
-          if (!sav) return '';
-          const st = getSavingStats(sav);
-          totalExpCny += st.perMoCny;
-          const sym = curSym(sav.cur);
-          return `
-            <div class="input-row">
-              <div class="acc-info">
-                <div class="acc-name static">${sav.name}</div>
-                <div class="acc-meta">Из накоплений (${fmt(st.perMoNative)} ${sym}/мес · ${st.months} мес)</div>
-              </div>
-              <div style="font-weight:700; color:var(--mti); white-space:nowrap;">-${fmt(st.perMoCny)} ¥</div>
-              <button class="btn-icon del" onclick="deleteArrItem('salaryItems', ${idx})">✕</button>
-            </div>
-          `;
-        }
-      }).join('');
+            `;
+          }
+        }).join('');
+      }
 
       document.getElementById('sal-exp-sum').textContent = `-${fmt(totalExpCny)} ¥`;
       const salFreeCny = (state.salaryCny || 0) - totalExpCny;
@@ -1052,7 +1156,7 @@
       }).join('');
     }
 
-    /* COMMON ARRAY ACTIONS & BACKUP */
+    /* COMMON ARRAY ACTIONS, TABLE COPY & BACKUP */
     function renameArrItem(key, idx) {
       const field = key === 'savedDates' ? 'title' : 'name';
       const curName = state[key][idx][field];
@@ -1073,7 +1177,8 @@
         saveAuto();
       }
     }
-        function copyForTable() {
+
+    function copyForTable() {
       const rows = [
         ['Тип', 'Название', 'Сумма', 'Валюта', 'Доп_инфо'],
         ['Курс', 'RUB за 1 CNY', state.rateRubCny, 'RUB', ''],
@@ -1083,7 +1188,7 @@
       ];
       const tsv = rows.map(r => r.join('\t')).join('\n');
       navigator.clipboard.writeText(tsv).then(() => {
-        alert('Скопировано! Открой Google Таблицы или Excel, нажми на любую пустую ячейку и выбери «Вставить» — всё разложится по столбцам.');
+        alert('Скопировано! Открой Google Таблицы или Excel, нажми на пустую ячейку и выбери «Вставить» — всё разложится по столбцам.');
       }).catch(() => {
         prompt('Скопируй этот текст вручную (Ctrl+C):', tsv);
       });
@@ -1176,7 +1281,7 @@
       reader.onload = (e) => {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (parsed && parsed.accounts) {
+          if (parsed && Array.isArray(parsed.accounts)) {
             state = parsed;
             manualSave();
             bindInputs();
@@ -1187,6 +1292,14 @@
         }
       };
       reader.readAsText(file);
+    }
+
+    function wipeAllData() {
+      if (confirm('Очистить все счета, цели, расходы и даты? Останется пустой шаблон.')) {
+        state = JSON.parse(JSON.stringify(EMPTY_STATE));
+        manualSave();
+        bindInputs();
+      }
     }
 
     /* MODALS */
@@ -1301,16 +1414,7 @@
       });
     }
 
-    function resetDefaults() {
-      if (confirm('Вернуть порядок счетов, цели и цифры к исходным?')) {
-        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-        manualSave();
-        bindInputs();
-      }
-    }
-
     function renderAll() {
-      document.getElementById('app-title').textContent = state.appTitle;
       document.getElementById('top-rates').innerHTML = `1¥ = <b>${state.rateRubCny}₽</b> · 1$ = <b>${state.rateCnyUsd}¥</b>`;
       if (state.rateUpdated) {
         document.getElementById('rate-status').textContent = state.rateUpdated;
@@ -1350,7 +1454,7 @@
           </div>
         `);
 
-          linkedGoals.push({ sav, st });
+        linkedGoals.push({ sav, st });
       });
 
       const freeCny = totalCny - totalDeductCny;
